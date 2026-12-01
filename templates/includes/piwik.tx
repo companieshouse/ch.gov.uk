@@ -6,11 +6,12 @@
 
   var path = document.location.pathname;
 
-  if ( path.match(/company\/[A-Z0-9]{8}/) || path.match(/transactions\/\d{6}-\d{6}-\d{6}/) || path.match(/charges\/.+$/) || path.match(/officers\/.+\/appointments$/) ){
+  if ( path.match(/company\/[A-Z0-9]{8}/) || path.match(/transactions\/\d{6}-\d{6}-\d{6}/) || path.match(/charges\/.+$/) || path.match(/officers\/.+\/appointments$/) || path.match(/^\/persons-with-significant-control\/[^/]+\/notifications$/) ){
     path = path.replace(/company\/[A-Z0-9]{8}/,"company/_number");
     path = path.replace(/transactions\/\d{6}-\d{6}-\d{6}/,"transactions/_id");
     path = path.replace(/charges\/.+$/,"charges/_id");
     path = path.replace(/officers\/.+\/appointments$/,"officers/_id/appointments")
+    path = path.replace(/^\/persons-with-significant-control\/[^/]+\/notifications$/, "/persons-with-significant-control/_id/notifications");
 
     if ( !document.location.origin ) {
       document.location.origin = document.location.protocol + '//' + document.location.hostname + ( document.location.port ? ':' + document.location.port : '' );
@@ -37,6 +38,9 @@
   }
   else if (docTitle.includes("personal appointments - Find and update company information - GOV.UK")) {
      _paq.push(['setDocumentTitle','Personal Appointments']);
+  }
+  else if (docTitle.includes("/persons-with-significant-control/_id/notifications - Find and update company information - GOV.UK")) {
+     _paq.push(['setDocumentTitle','PSC notifications']);
   }
   else if (docTitle.includes("charges - Find and update company information - GOV.UK")) {
      _paq.push(['setDocumentTitle','Charges']);
