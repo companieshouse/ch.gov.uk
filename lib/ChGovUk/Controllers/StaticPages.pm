@@ -6,6 +6,19 @@ use CH::Util::CVConstants;
 use Time::HiRes qw(tv_interval gettimeofday);
 use Scalar::Util qw(refaddr);
 
+# Only explicitly public help templates may be rendered via the static page routes.
+my %VALID_STATIC_HELP_PAGES = map { $_ => 1 } qw(
+    accessibility-statement
+    contact-us
+    cookies
+    corporate-officer-identification-type
+    feedback
+    guidance
+    other-filings
+    registered-office-address-undeliverable
+    replaced-address-help
+);
+
 #-------------------------------------------------------------------------------
 
 sub home {
@@ -100,6 +113,9 @@ sub render_homepage {
 sub render_static_page {
     my ($self, $basket_items, $show_basket_link) = @_;
 
+    my $filepath = $self->param('filepath');
+    return $self->render_not_found unless defined $filepath && $VALID_STATIC_HELP_PAGES{$filepath};
+
     debug "render_static_page(%s, %s)", $basket_items, $show_basket_link//'undef' [HOMEPAGE];
 
     $self->stash(
@@ -107,7 +123,8 @@ sub render_static_page {
         show_basket_link => $show_basket_link
     );
 
-    my $path = 'static_pages/help/' . $self->param('filepath');
+    my $path = 'static_pages/help/' . $filepath;
+    $self->app->log->info("TEMPLATE_AUDIT selected=[$path]");
     $self->render(template => $path);
 }
 
