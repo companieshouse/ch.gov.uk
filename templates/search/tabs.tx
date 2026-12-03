@@ -1,5 +1,5 @@
 <div id="search-results-tabs" class="filter-bar">
-	<ul class="search-tabs">
+	<ul class="search-tabs main-search-tabs">
 	    <% if $results.kind == 'search#all' { %>
 	        <li id='all-tab' class="active">
 	            <a id='search_all' class="govuk-link" href='#'><span class="govuk-visually-hidden">Search for companies or officers </span>All</a><span class="govuk-visually-hidden"> selected</span>

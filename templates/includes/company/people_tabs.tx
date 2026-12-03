@@ -1,4 +1,4 @@
-	    <ul class="search-tabs" role="tablist">
+	    <ul class="search-tabs people-tabs" role="tablist">
             <% my $officers_label = ($c.config.feature.change_lp_officer_titles && $company.type == 'limited-partnership') ? 'Partners' : 'Officers'; %>
 
 	        <% if $officers { %>
