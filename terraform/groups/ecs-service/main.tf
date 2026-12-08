@@ -22,12 +22,11 @@ terraform {
 # ------------------------------------------------------------------------------
 module "ecs_cluster_default" {
   count  = var.create_ecs_cluster_default ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.461"
 
-  aws_profile = var.aws_profile
-  environment = var.environment
-  name_prefix = local.stack_name_prefix_default
   stack_name  = local.stack_name_default
+  name_prefix = local.stack_name_prefix_default
+  environment = var.environment
   subnet_ids  = local.stack_application_subnet_ids_default
   vpc_id      = local.stack_vpc_id_default
 
@@ -37,17 +36,21 @@ module "ecs_cluster_default" {
   ec2_image_id               = local.ec2_ami_id
   ec2_instance_type          = var.ec2_instance_type_default
   ec2_key_pair_name          = var.ec2_key_pair_name
-  enable_asg_autoscaling     = true
   scaledown_schedule         = var.asg_scaledown_schedule_default
   scaleup_schedule           = var.asg_scaleup_schedule_default
 
-  enable_container_insights   = true
-  notify_topic_slack_endpoint = local.stack_notify_topic_slack_endpoint_default
+  enable_container_insights    = true
+  notify_topic_slack_endpoints = local.stack_notify_topic_slack_endpoints_default
+
+  default_tags = merge(
+    module.owner_tags.tags,
+    module.iac_tags.tags
+  )
 }
 
 module "cluster_secrets_default" {
   count  = var.create_ecs_cluster_default ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.461"
 
   name_prefix = local.stack_name_prefix_default
   secrets     = local.stack_parameter_store_secrets_default
@@ -56,12 +59,12 @@ module "cluster_secrets_default" {
 
 module "cluster_instance_refresh_default" {
   count  = local.enable_cluster_instance_refresh_default ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.461"
 
   environment = var.environment
 
   ecs_cluster_name                   = module.ecs_cluster_default[0].ecs_cluster_name
-  ecs_cluster_capacity_provider_name = module.ecs_cluster_default[0].ecs_cluster_capacity_provider_name
+  ecs_cluster_capacity_provider_name = local.ecs_cluster_capacity_provider_name_default
   refresh_schedule_expression        = var.instance_refresh_schedule_default
 
   lambda_s3_bucket_name = local.s3_release_bucket
@@ -70,9 +73,8 @@ module "cluster_instance_refresh_default" {
 
 module "ecs_cluster_officers" {
   count  = var.create_ecs_cluster_officers ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.461"
 
-  aws_profile = var.aws_profile
   environment = var.environment
   name_prefix = local.stack_name_prefix_officers
   stack_name  = local.stack_name_officers
@@ -85,17 +87,21 @@ module "ecs_cluster_officers" {
   ec2_image_id               = local.ec2_ami_id
   ec2_instance_type          = var.ec2_instance_type_officers
   ec2_key_pair_name          = var.ec2_key_pair_name
-  enable_asg_autoscaling     = true
   scaledown_schedule         = var.asg_scaledown_schedule_officers
   scaleup_schedule           = var.asg_scaleup_schedule_officers
 
-  enable_container_insights   = true
-  notify_topic_slack_endpoint = local.stack_notify_topic_slack_endpoint_officers
+  enable_container_insights    = true
+  notify_topic_slack_endpoints = local.stack_notify_topic_slack_endpoints_officers
+
+  default_tags = merge(
+    module.owner_tags.tags,
+    module.iac_tags.tags
+  )
 }
 
 module "cluster_secrets_officers" {
   count  = var.create_ecs_cluster_officers ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.461"
 
   name_prefix = local.stack_name_prefix_officers
   secrets     = local.stack_parameter_store_secrets_officers
@@ -104,12 +110,12 @@ module "cluster_secrets_officers" {
 
 module "cluster_instance_refresh_officers" {
   count  = local.enable_cluster_instance_refresh_officers ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.461"
 
   environment = var.environment
 
   ecs_cluster_name                   = module.ecs_cluster_officers[0].ecs_cluster_name
-  ecs_cluster_capacity_provider_name = module.ecs_cluster_officers[0].ecs_cluster_capacity_provider_name
+  ecs_cluster_capacity_provider_name = local.ecs_cluster_capacity_provider_name_officers
   refresh_schedule_expression        = var.instance_refresh_schedule_officers
 
   lambda_s3_bucket_name = local.s3_release_bucket
@@ -118,9 +124,8 @@ module "cluster_instance_refresh_officers" {
 
 module "ecs_cluster_search" {
   count  = var.create_ecs_cluster_search ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.461"
 
-  aws_profile = var.aws_profile
   environment = var.environment
   name_prefix = local.stack_name_prefix_search
   stack_name  = local.stack_name_search
@@ -133,17 +138,21 @@ module "ecs_cluster_search" {
   ec2_image_id               = local.ec2_ami_id
   ec2_instance_type          = var.ec2_instance_type_search
   ec2_key_pair_name          = var.ec2_key_pair_name
-  enable_asg_autoscaling     = true
   scaledown_schedule         = var.asg_scaledown_schedule_search
   scaleup_schedule           = var.asg_scaleup_schedule_search
 
-  enable_container_insights   = true
-  notify_topic_slack_endpoint = local.stack_notify_topic_slack_endpoint_search
+  enable_container_insights    = true
+  notify_topic_slack_endpoints = local.stack_notify_topic_slack_endpoints_search
+
+  default_tags = merge(
+    module.owner_tags.tags,
+    module.iac_tags.tags
+  )
 }
 
 module "cluster_secrets_search" {
   count  = var.create_ecs_cluster_search ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.461"
 
   name_prefix = local.stack_name_prefix_search
   secrets     = local.stack_parameter_store_secrets_search
@@ -152,12 +161,12 @@ module "cluster_secrets_search" {
 
 module "cluster_instance_refresh_search" {
   count  = local.enable_cluster_instance_refresh_search ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.461"
 
   environment = var.environment
 
   ecs_cluster_name                   = module.ecs_cluster_search[0].ecs_cluster_name
-  ecs_cluster_capacity_provider_name = module.ecs_cluster_search[0].ecs_cluster_capacity_provider_name
+  ecs_cluster_capacity_provider_name = local.ecs_cluster_capacity_provider_name_search
   refresh_schedule_expression        = var.instance_refresh_schedule_search
 
   lambda_s3_bucket_name = local.s3_release_bucket
@@ -168,7 +177,9 @@ module "cluster_instance_refresh_search" {
 # Search ECS service modules
 # ------------------------------------------------------------------------------
 module "ecs-service-search" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.461"
+
+  depends_on = [module.ecs_cluster_search]
 
   # Environmental configuration
   environment             = var.environment
@@ -251,7 +262,9 @@ module "secrets_search" {
 # Officers ECS service modules
 # ------------------------------------------------------------------------------
 module "ecs-service-officers" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.461"
+
+  depends_on = [module.ecs_cluster_officers]
 
   # Environmental configuration
   environment             = var.environment
@@ -334,7 +347,9 @@ module "secrets_officers" {
 # Default ECS service modules
 # ------------------------------------------------------------------------------
 module "ecs-service-default" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.460"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.461"
+
+  depends_on = [module.ecs_cluster_default]
 
   # Environmental configuration
   environment             = var.environment
@@ -423,4 +438,20 @@ module "secrets" {
   environment = var.environment
   kms_key_id  = data.aws_kms_key.kms_key.id
   secrets     = nonsensitive(local.service_secrets)
+}
+
+# ------------------------------------------------------------------------------
+# Tagging modules
+# ------------------------------------------------------------------------------
+module "owner_tags" {
+  source = "git@github.com:companieshouse/terraform-modules//aws/tagging/owner?ref=1.0.461"
+
+  platform_owner = "Platform"
+}
+
+module "iac_tags" {
+  source = "git@github.com:companieshouse/terraform-modules//aws/tagging/iac?ref=1.0.461"
+
+  source_code_url = "https://github.com/companieshouse/ch.gov.uk"
+  group           = "ecs-service"
 }
