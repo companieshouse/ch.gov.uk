@@ -39,7 +39,7 @@
   else if (docTitle.includes("personal appointments - Find and update company information - GOV.UK")) {
      _paq.push(['setDocumentTitle','Personal Appointments']);
   }
-  else if (path === "/persons-with-significant-control/_id/notifications")
+   else if (path === "/persons-with-significant-control/_id/notifications") {
      _paq.push(['setDocumentTitle','PSC notifications']);
   }
   else if (docTitle.includes("charges - Find and update company information - GOV.UK")) {
