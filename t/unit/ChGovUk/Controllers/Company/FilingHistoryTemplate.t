@@ -58,7 +58,7 @@ sub render_filing {
 for my $filing_type ('AA', 'AAMD') {
     subtest "$filing_type accounts show HTML before PDF" => sub {
         my $page = render_filing(type => $filing_type);
-        my $links = $page->find('#fhTable tr:nth-child(2) td:last-child a');
+        my $links = $page->find('#fhTable td:last-child a');
 
         is scalar(@$links), 2, 'two document links are shown';
         is $links->[0]->text, 'View HTML', 'HTML link comes first';
@@ -92,9 +92,9 @@ for my $case (
         my $page = render_filing(%overrides);
         unlike $page->all_text, qr/View HTML/, 'HTML link is absent';
         if ($description eq 'ZIP filing') {
-            my $link = $page->at('#fhTable tr:nth-child(2) td:last-child a');
+            my $link = $page->at('#fhTable td:last-child a');
             is $link->text, 'Download ZIP', 'ZIP download remains available';
-            is Mojo::URL->new($link->attr('href'))->query->param('download'), '1', 'ZIP still requests a download';
+            is(Mojo::URL->new($link->attr('href'))->query->param('download'), '1', 'ZIP still requests a download');
         }
     };
 }
