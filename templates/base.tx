@@ -64,21 +64,19 @@
     % macro app_js -> { $require_js? $require_js : 'ch_default' }
     <script>var global = global || {}; global.CDN_ROOT = '//<% $cdn_url %>'</script>
     <script src='//<% $cdn_url %>/javascripts/vendor/require.js'></script>
+    <script src='//<% $cdn_url %>/javascripts/require-global-config.js'></script>
     <script src='//<% $cdn_url %>/javascripts/app/accounts-pdf.js'></script>
     <script src='//<% $cdn_url %>/javascripts/lib/details-polyfill.js'></script>
     <script src='//<% $cdn_url %>/javascripts/app/generate-document.js'></script>
     <script src='//<% $cdn_url %>/javascripts/app/update-filing-history-link.js'></script>
     <script src='//<% $cdn_url %>/javascripts/vendor/jquery-1.12.4.min.js'></script>
     <script>
-    require(['//<% $cdn_url %>/javascripts/require-global-config.js'], function () {
-      console.log('Loaded require-global-config.js');
       // Specific to this 'action'
           require(['//<% $cdn_url %>/javascripts/app/feedback.js'], function () {
               console.log('Required feedback.js.');
           });
           require(['//<% $cdn_url %>/javascripts/app/<% app_js() %>.js'], function () {
               console.log('Required <% app_js() %>.js.');
-          });
     });
     </script>
 
