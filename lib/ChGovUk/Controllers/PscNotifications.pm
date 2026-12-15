@@ -80,7 +80,7 @@ sub get {
                 next unless defined $elements->{surname} && length $elements->{surname};
 
                 my @name_parts = grep { defined $_ && length $_ }
-                    @{$elements}{qw(title forename other_forenames)};
+                    @{$elements}{qw(title forename other_forenames middle_name)};
 
                 push @name_parts, uc $elements->{surname};
                 $psc->{display_name} = join ' ', @name_parts;
