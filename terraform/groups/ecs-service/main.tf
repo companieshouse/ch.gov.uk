@@ -26,7 +26,7 @@ terraform {
 # ------------------------------------------------------------------------------
 module "ecs_cluster_default" {
   count  = var.create_ecs_cluster_default ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.464"
 
   stack_name  = local.stack_name_default
   name_prefix = local.stack_name_prefix_default
@@ -54,7 +54,7 @@ module "ecs_cluster_default" {
 
 module "cluster_secrets_default" {
   count  = var.create_ecs_cluster_default ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.464"
 
   name_prefix = local.stack_name_prefix_default
   secrets     = local.stack_parameter_store_secrets_default
@@ -63,7 +63,7 @@ module "cluster_secrets_default" {
 
 module "cluster_instance_refresh_default" {
   count  = local.enable_cluster_instance_refresh_default ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.464"
 
   environment = var.environment
 
@@ -77,7 +77,7 @@ module "cluster_instance_refresh_default" {
 
 module "ecs_cluster_officers" {
   count  = var.create_ecs_cluster_officers ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.464"
 
   environment = var.environment
   name_prefix = local.stack_name_prefix_officers
@@ -105,7 +105,7 @@ module "ecs_cluster_officers" {
 
 module "cluster_secrets_officers" {
   count  = var.create_ecs_cluster_officers ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.464"
 
   name_prefix = local.stack_name_prefix_officers
   secrets     = local.stack_parameter_store_secrets_officers
@@ -114,7 +114,7 @@ module "cluster_secrets_officers" {
 
 module "cluster_instance_refresh_officers" {
   count  = local.enable_cluster_instance_refresh_officers ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.464"
 
   environment = var.environment
 
@@ -128,7 +128,7 @@ module "cluster_instance_refresh_officers" {
 
 module "ecs_cluster_search" {
   count  = var.create_ecs_cluster_search ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-cluster?ref=1.0.464"
 
   environment = var.environment
   name_prefix = local.stack_name_prefix_search
@@ -156,7 +156,7 @@ module "ecs_cluster_search" {
 
 module "cluster_secrets_search" {
   count  = var.create_ecs_cluster_search ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/parameter-store?ref=1.0.464"
 
   name_prefix = local.stack_name_prefix_search
   secrets     = local.stack_parameter_store_secrets_search
@@ -165,7 +165,7 @@ module "cluster_secrets_search" {
 
 module "cluster_instance_refresh_search" {
   count  = local.enable_cluster_instance_refresh_search ? 1 : 0
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/refresh-instances-lambda?ref=1.0.464"
 
   environment = var.environment
 
@@ -181,7 +181,7 @@ module "cluster_instance_refresh_search" {
 # Search ECS service modules
 # ------------------------------------------------------------------------------
 module "ecs-service-search" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.464"
 
   depends_on = [module.ecs_cluster_search]
 
@@ -266,7 +266,7 @@ module "secrets_search" {
 # Officers ECS service modules
 # ------------------------------------------------------------------------------
 module "ecs-service-officers" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.464"
 
   depends_on = [module.ecs_cluster_officers]
 
@@ -351,7 +351,7 @@ module "secrets_officers" {
 # Default ECS service modules
 # ------------------------------------------------------------------------------
 module "ecs-service-default" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.464"
 
   depends_on = [module.ecs_cluster_default]
 
@@ -448,13 +448,13 @@ module "secrets" {
 # Tagging modules
 # ------------------------------------------------------------------------------
 module "owner_tags" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/tagging/owner?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/tagging/owner?ref=1.0.464"
 
   platform_owner = "Platform"
 }
 
 module "iac_tags" {
-  source = "git@github.com:companieshouse/terraform-modules//aws/tagging/iac?ref=1.0.461"
+  source = "git@github.com:companieshouse/terraform-modules//aws/tagging/iac?ref=1.0.464"
 
   source_code_url = "https://github.com/companieshouse/ch.gov.uk"
   group           = "ecs-service"
