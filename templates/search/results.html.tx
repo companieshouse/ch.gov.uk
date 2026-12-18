@@ -53,6 +53,19 @@
                                 </div>
                             </details>
                         % }
+                        % if $search_type == 'persons-with-significant-control' {
+                            <details class="govuk-details govuk-!-margin-top-4 govuk-!-margin-bottom-0" role="group">
+                                <summary class="govuk-details__summary" role="button" aria-controls="details-content-0" aria-expanded="false">
+                                            <span class="govuk-details__summary-text" <% if $c.config.piwik.embed { %> onclick="javascript:_paq.push(['trackEvent', 'pscs', 'LocationFilter']);"<% } %>>
+                                                Did you know you can search for persons with significant control by location?
+                                            </span>
+                                </summary>
+                                <div class="govuk-details__text" id="details-content-0" aria-hidden="true">
+                                    You can add location details when you search for a name, such as: <strong>John Smith location:"High Street, London"</strong>
+                                    <br />or <strong>John Smith location:"CF14"</strong>
+                                </div>
+                            </details>
+                        % }
                         <ul id='results' class="results-list">
                             % for $results.items -> $item {
                                 % if $item.kind == "searchresults#officer" {
